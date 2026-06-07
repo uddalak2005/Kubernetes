@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: notification-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: notification
+
+  template:
+    metadata:
+      labels:
+        app: notification
+
+    spec:
+      containers:
+        - name: shramiksaathi-notification
+          image : uddalak2005/shramiksaathi-notification
+          ports :
+            - containerPort: 3003
+
+          envFrom:
+            - secretRef:
+                name : notification-secret

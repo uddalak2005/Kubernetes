@@ -1,0 +1,23 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: shramiksaathi-redis
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: redis
+
+  template:
+    metadata:
+      labels:
+        app: redis
+
+    spec:
+      containers:
+        - name: shramiksaathi-redis
+          image: redis:7
+          ports:
+            - containerPort: 6379

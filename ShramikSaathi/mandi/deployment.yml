@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: mandi-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mandi
+
+  template:
+    metadata:
+      labels:
+        app: mandi
+
+    spec:
+      containers:
+        - name: shramiksaathi-mandi
+          image : uddalak2005/shramiksaathi-mandi
+          ports :
+            - containerPort: 3002
+
+          envFrom:
+            - secretRef:
+                name : mandi-secret

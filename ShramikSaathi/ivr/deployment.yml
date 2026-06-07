@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: ivr-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ivr
+
+  template:
+    metadata:
+      labels:
+        app: ivr
+
+    spec:
+      containers:
+        - name: shramiksaathi-ivr
+          image : uddalak2005/shramiksaathi-ivr
+          ports :
+            - containerPort: 3005
+
+          envFrom:
+            - secretRef:
+                name : ivr-secret

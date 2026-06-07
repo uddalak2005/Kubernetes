@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+    metadata:
+      labels:
+        app: frontend
+
+    spec:
+      containers:
+        - name: shramiksaathi-frontend
+          image : uddalak2005/shramiksaathi-frontend
+          ports :
+            - containerPort: 80
+
+          envFrom:
+            - secretRef:
+                name : frontend-secret

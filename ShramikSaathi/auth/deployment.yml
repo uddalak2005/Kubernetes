@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: auth-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auth
+
+  template:
+    metadata:
+      labels:
+        app: auth
+
+    spec:
+      containers:
+        - name: shramiksaathi-auth
+          image : uddalak2005/shramiksaathi-auth
+          ports :
+            - containerPort: 3001
+
+          envFrom:
+            - secretRef:
+                name : auth-secret

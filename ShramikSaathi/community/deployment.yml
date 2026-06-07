@@ -1,0 +1,27 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: community-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: community
+
+  template:
+    metadata:
+      labels:
+        app: community
+
+    spec:
+      containers:
+        - name: shramiksaathi-community
+          image : uddalak2005/shramiksaathi-community
+          ports :
+            - containerPort: 3004
+
+          envFrom:
+            - secretRef:
+                name : community-secret

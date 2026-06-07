@@ -1,0 +1,23 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: hate-prediction-deployment
+  namespace: shramiksaathi
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hate-prediction
+
+  template:
+    metadata:
+      labels:
+        app: hate-prediction
+
+    spec:
+      containers:
+        - name: shramiksaathi-hate-prediction
+          image : uddalak2005/shramiksaathi-hate-prediction
+          ports :
+            - containerPort: 8000

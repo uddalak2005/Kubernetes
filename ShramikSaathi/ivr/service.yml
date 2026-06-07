@@ -1,0 +1,14 @@
+kind: Service
+apiVersion: v1
+
+metadata:
+  name: ivr-service
+  namespace: shramiksaathi
+
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 3005
+  selector:
+    app: ivr
